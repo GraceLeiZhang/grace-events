@@ -9,7 +9,10 @@
 <meta property="og:title" content="Glengarry Christmas Celebration · 5 Dec">
 <meta property="og:description" content="Sat 5 Dec, 5:30–9pm, North Turramurra. Celebrate Christmas and connect. Barbecue, snacks & drinks provided; traditional attire welcome. Please register numbers soon.">
 <meta property="og:url" content="https://gracerock.com.au/preview/events/glengarry-christmas-en.html">
-<meta property="og:image" content="https://gracerock.com.au/preview/assets/glengarry/og.jpg">
+<meta property="og:image" content="https://gracerock.com.au/preview/assets/glengarry/og.jpg?v=2">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="523">
+<meta itemprop="image" content="https://gracerock.com.au/preview/assets/glengarry/thumb.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Glengarry Christmas Celebration · 5 Dec</title>
 <style>
@@ -76,7 +79,7 @@ form .ck input{width:auto;margin-top:3px}
 </div>
 <main>
   <p class="lead">You and your family are warmly invited to Glengarry Jinwen Wonderland to celebrate Christmas, connect and share the joy. Barbecue, snacks and drinks are provided, and traditional attire is welcome.</p>
-  <img class="poster" style="margin-top:16px" src="../assets/glengarry/poster.jpg" alt="Glengarry Christmas Celebration poster">
+  <img class="poster" style="margin-top:16px" src="../assets/glengarry/poster.jpg?v=2" alt="Glengarry Christmas Celebration poster">
 
   <h2>Event details</h2>
   <div class="card">
@@ -108,7 +111,6 @@ form .ck input{width:auto;margin-top:3px}
     <div class="row"><span>Hosts</span><span>Glengarry Jinwen Gallery &amp;<br>Aus–China Interchange</span></div>
     <div class="row"><span>Technology sponsor</span><span>Grace Rock Group (GR)</span></div>
     <div class="row"><span>Media partner</span><span>FM 90.1 community charity radio<br>Tune in to FM 90.1 for event coverage; air times TBC</span></div>
-    <div class="row"><span>Host contact</span><span>Dahao Lin · 0466 179 953</span></div>
   </div>
 
   <h2>Register</h2>
@@ -119,11 +121,13 @@ form .ck input{width:auto;margin-top:3px}
       <label>Age group (person registering)</label><select name="ages"><option value="">Please choose</option><option>Under 18</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55–64</option><option>65+</option></select>
       <label>Adults</label><input name="ad" type="number" min="0" value="1">
       <label>Children</label><input name="kid" type="number" min="0" value="0">
+      <div id="more"></div>
       <div class="ck"><input type="checkbox" name="attire" id="attire"><label for="attire" style="margin:0">We will wear traditional attire</label></div>
       <div class="ck"><input type="checkbox" name="vol" id="vol"><label for="vol" style="margin:0">Register as a Grace Rock volunteer (earn Good Points)</label></div>
       <div class="ck"><input type="checkbox" name="news" id="news"><label for="news" style="margin:0">Tell me about future events that suit me (unsubscribe any time)</label></div>
       <button class="btn" type="submit">Send registration via WhatsApp</button>
     </form>
+    <div id="ok" class="card" style="display:none;border:2px solid #7a3fa0"><p><b>One more step!</b> Please press "Send" in WhatsApp. Your place is confirmed once we reply.</p><p>WhatsApp didn't open? Tap the button below, or copy the text and send it to WhatsApp 0410 931 872.</p><a id="wa" class="btn" target="_blank" rel="noopener">Open WhatsApp to send</a> <button type="button" class="btn ghost" id="cp">Copy my registration</button><textarea id="tx" readonly style="width:100%;height:120px;margin-top:8px"></textarea></div>
     <p class="note">Your details are used only for this event and any updates you agree to, and are never passed to others.</p>
   </div>
 
@@ -140,11 +144,14 @@ form .ck input{width:auto;margin-top:3px}
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this),L=[];
 L.push('Hi, I would like to attend the 5 Dec Glengarry Christmas Celebration');
 [['name','Name'],['phone','Phone'],['ad','Adults'],['kid','Children'],['ages','Age group']].forEach(function(k){var v=(d.get(k[0])||'').trim();if(v)L.push(k[1]+'：'+v)});
+var P=[];for(var i=2;d.get('p'+i)!==null;i++)P.push((d.get('p'+i)||'').trim());if(P.length)L.push('Others: '+P.join(', '));
 L.push('Traditional attire：'+(d.get('attire')?'Yes':'No'));
 L.push('Register as GR volunteer (Good Points)：'+(d.get('vol')?'Yes':'No'));
 L.push('Tell me about future events：'+(d.get('news')?'Yes':'No'));
 L.push('（Grace Rock）');
-window.open('https://wa.me/61410931872?text='+encodeURIComponent(L.join('\n')),'_blank');});
+var T=L.join('\n'),U='https://wa.me/61410931872?text='+encodeURIComponent(T);document.getElementById('tx').value=T;document.getElementById('wa').href=U;var o=document.getElementById('ok');o.style.display='block';o.scrollIntoView({behavior:'smooth',block:'center'});try{window.open(U,'_blank')}catch(x){}});
+document.getElementById('cp').addEventListener('click',function(){var t=document.getElementById('tx');t.select();try{document.execCommand('copy')}catch(x){}try{navigator.clipboard.writeText(t.value).catch(function(){})}catch(x){}this.textContent='Copied';});
 </script>
+<script>(function(){var m=document.getElementById('more'),F=m.closest('form'),E=F.elements;function cnt(){var n=E.n?(+E.n.value||1):(+E.ad.value||0)+(+E.kid.value||0);return Math.max(0,Math.min(20,n-1))}function draw(){var k=cnt(),h=m.querySelectorAll('input').length;for(var i=h;i<k;i++){var l=document.createElement('label');l.textContent='Name of person #'.replace('#',i+2);var x=document.createElement('input');x.name='p'+(i+2);x.required=true;m.appendChild(l);m.appendChild(x)}while(m.querySelectorAll('input').length>k){m.removeChild(m.lastChild);m.removeChild(m.lastChild)}}['n','ad','kid'].forEach(function(n){if(E[n])E[n].addEventListener('input',draw)});draw()})();</script>
 </body>
 </html>

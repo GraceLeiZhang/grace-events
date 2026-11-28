@@ -9,7 +9,10 @@
 <meta property="og:title" content="Glengarry 圣诞庆典 · 12月5日">
 <meta property="og:description" content="12月5日（周六）5:30–9pm，North Turramurra。圣诞庆祝、交朋友，提供烧烤、小吃和饮料，欢迎穿传统服装。请尽快报名人数。">
 <meta property="og:url" content="https://gracerock.com.au/preview/events/glengarry-christmas.html">
-<meta property="og:image" content="https://gracerock.com.au/preview/assets/glengarry/og.jpg">
+<meta property="og:image" content="https://gracerock.com.au/preview/assets/glengarry/og.jpg?v=2">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="523">
+<meta itemprop="image" content="https://gracerock.com.au/preview/assets/glengarry/thumb.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Glengarry 圣诞庆典 · 12月5日</title>
 <style>
@@ -76,7 +79,7 @@ form .ck input{width:auto;margin-top:3px}
 </div>
 <main>
   <p class="lead">诚邀您和家人来 Glengarry Jinwen Wonderland 一起庆祝圣诞、认识新朋友。现场提供烧烤、小吃和饮料，欢迎穿上您的传统服装。</p>
-  <img class="poster" style="margin-top:16px" src="../assets/glengarry/poster.jpg" alt="Glengarry Christmas Celebration poster">
+  <img class="poster" style="margin-top:16px" src="../assets/glengarry/poster.jpg?v=2" alt="Glengarry Christmas Celebration poster">
 
   <h2>活动信息</h2>
   <div class="card">
@@ -108,7 +111,6 @@ form .ck input{width:auto;margin-top:3px}
     <div class="row"><span>主办</span><span>Glengarry Jinwen Gallery &amp;<br>Aus–China Interchange</span></div>
     <div class="row"><span>技术赞助</span><span>雅实 Grace Rock Group（GR）</span></div>
     <div class="row"><span>媒体合作伙伴</span><span>FM 90.1 慈善社区电台<br>活动相关节目请收听 FM 90.1，播出时间待公布</span></div>
-    <div class="row"><span>主办方联系</span><span>Dahao Lin · 0466 179 953</span></div>
   </div>
 
   <h2>报名</h2>
@@ -119,11 +121,13 @@ form .ck input{width:auto;margin-top:3px}
       <label>年龄段（报名人）</label><select name="ages"><option value="">请选择</option><option>18岁以下</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55–64</option><option>65岁以上</option></select>
       <label>成人人数</label><input name="ad" type="number" min="0" value="1">
       <label>小孩人数</label><input name="kid" type="number" min="0" value="0">
+      <div id="more"></div>
       <div class="ck"><input type="checkbox" name="attire" id="attire"><label for="attire" style="margin:0">我们会穿传统服装</label></div>
       <div class="ck"><input type="checkbox" name="vol" id="vol"><label for="vol" style="margin:0">注册成为 雅实义工（得好人分）</label></div>
       <div class="ck"><input type="checkbox" name="news" id="news"><label for="news" style="margin:0">以后有适合我的活动，请通知我（可随时取消）</label></div>
       <button class="btn" type="submit">提交报名（通过 WhatsApp 发送）</button>
     </form>
+    <div id="ok" class="card" style="display:none;border:2px solid #7a3fa0"><p><b>还差一步！</b>请在 WhatsApp 里按「发送」，我们回复确认后才算报名成功。</p><p>没打开 WhatsApp？点下面按钮，或复制内容发到 WhatsApp 0410 931 872。</p><a id="wa" class="btn" target="_blank" rel="noopener">打开 WhatsApp 发送</a> <button type="button" class="btn ghost" id="cp">复制报名内容</button><textarea id="tx" readonly style="width:100%;height:120px;margin-top:8px"></textarea></div>
     <p class="note">您的资料只用于本次活动和您同意的活动通知，不会转给他人。</p>
   </div>
 
@@ -140,11 +144,14 @@ form .ck input{width:auto;margin-top:3px}
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this),L=[];
 L.push('您好，我报名12月5日 Glengarry 圣诞庆典');
 [['name','姓名'],['phone','电话'],['ad','成人'],['kid','小孩'],['ages','年龄段']].forEach(function(k){var v=(d.get(k[0])||'').trim();if(v)L.push(k[1]+'：'+v)});
+var P=[];for(var i=2;d.get('p'+i)!==null;i++)P.push((d.get('p'+i)||'').trim());if(P.length)L.push('同伴姓名：'+P.join('、'));
 L.push('穿传统服装：'+(d.get('attire')?'是':'否'));
 L.push('注册 GR 义工（得好人分）：'+(d.get('vol')?'是':'否'));
 L.push('以后活动通知我：'+(d.get('news')?'是':'否'));
 L.push('（Grace Rock）');
-window.open('https://wa.me/61410931872?text='+encodeURIComponent(L.join('\n')),'_blank');});
+var T=L.join('\n'),U='https://wa.me/61410931872?text='+encodeURIComponent(T);document.getElementById('tx').value=T;document.getElementById('wa').href=U;var o=document.getElementById('ok');o.style.display='block';o.scrollIntoView({behavior:'smooth',block:'center'});try{window.open(U,'_blank')}catch(x){}});
+document.getElementById('cp').addEventListener('click',function(){var t=document.getElementById('tx');t.select();try{document.execCommand('copy')}catch(x){}try{navigator.clipboard.writeText(t.value).catch(function(){})}catch(x){}this.textContent='已复制';});
 </script>
+<script>(function(){var m=document.getElementById('more'),F=m.closest('form'),E=F.elements;function cnt(){var n=E.n?(+E.n.value||1):(+E.ad.value||0)+(+E.kid.value||0);return Math.max(0,Math.min(20,n-1))}function draw(){var k=cnt(),h=m.querySelectorAll('input').length;for(var i=h;i<k;i++){var l=document.createElement('label');l.textContent='第 # 位姓名（必填）'.replace('#',i+2);var x=document.createElement('input');x.name='p'+(i+2);x.required=true;m.appendChild(l);m.appendChild(x)}while(m.querySelectorAll('input').length>k){m.removeChild(m.lastChild);m.removeChild(m.lastChild)}}['n','ad','kid'].forEach(function(n){if(E[n])E[n].addEventListener('input',draw)});draw()})();</script>
 </body>
 </html>

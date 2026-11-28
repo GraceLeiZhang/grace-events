@@ -9,7 +9,10 @@
 <meta property="og:title" content="盛装合唱《友谊地久天长》· 圣诞晚会开场招募">
 <meta property="og:description" content="12月5日（周六）晚 5:30 后，North Turramurra Glengarry 圣诞晚会开场：原住民长老致敬仪式，接着多元民族盛装合唱《友谊地久天长》。老中青幼都欢迎，个人或全家都可以，重点是盛装。">
 <meta property="og:url" content="https://gracerock.com.au/preview/events/christmas-choir.html">
-<meta property="og:image" content="https://gracerock.com.au/preview/assets/glengarry/og.jpg">
+<meta property="og:image" content="https://gracerock.com.au/preview/assets/glengarry/og.jpg?v=2">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="523">
+<meta itemprop="image" content="https://gracerock.com.au/preview/assets/glengarry/thumb.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>盛装合唱《友谊地久天长》· 圣诞晚会开场招募</title>
 <style>
@@ -84,7 +87,7 @@ form .ck input{width:auto;margin-top:3px}
       <li><b>多元民族盛装合唱</b>合唱《友谊地久天长》（Auld Lang Syne）。</li>
       <li><b>送小礼品，继续参加晚会</b>晚会到 9:00pm，提供烧烤、小吃和饮料。</li>
     </ul>
-    <img class="poster" style="margin-top:12px" src="../assets/glengarry/choir-poster.jpg" alt="盛装合唱招募海报" loading="lazy">
+    <img class="poster" style="margin-top:12px" src="../assets/glengarry/choir-poster.jpg?v=2" alt="盛装合唱招募海报" loading="lazy">
   </div>
   <div class="card">
     <div class="row" style="border-top:0"><span>地点</span><span><a href="https://www.google.com/maps/search/?api=1&query=61%20Miowera%20Rd%20North%20Turramurra%20NSW%202074" target="_blank" rel="noopener">Glengarry Jinwen Wonderland<br>61 Miowera Rd, North Turramurra NSW 2074 ›</a></span></div>
@@ -120,7 +123,6 @@ form .ck input{width:auto;margin-top:3px}
     <div class="row"><span>主办</span><span>Glengarry Jinwen Gallery &amp;<br>Aus–China Interchange</span></div>
     <div class="row"><span>技术赞助</span><span>雅实 Grace Rock Group（GR）</span></div>
     <div class="row"><span>媒体合作伙伴</span><span>FM 90.1 慈善社区电台<br>活动相关节目请收听 FM 90.1，播出时间待公布</span></div>
-    <div class="row"><span>晚会联系</span><span>Dahao Lin · 0466 179 953</span></div>
   </div>
 
   <h2>报名</h2>
@@ -130,12 +132,14 @@ form .ck input{width:auto;margin-top:3px}
       <label>电话</label><input name="phone" type="tel" required>
       <label>民族 / 打算穿的盛装</label><input name="attire" required>
       <label>合唱人数</label><input name="n" type="number" min="1" value="1">
+      <div id="more"></div>
       <label>年龄段（报名人）</label><select name="ages"><option value="">请选择</option><option>18岁以下</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55–64</option><option>65岁以上</option></select>
       <div class="ck"><input type="checkbox" name="pc" id="pc"><label for="pc" style="margin:0">有 18 岁以下成员，我是家长，同意并陪同</label></div>
       <div class="ck"><input type="checkbox" name="vol" id="vol" checked><label for="vol" style="margin:0">注册成为 雅实义工（得好人分）</label></div>
       <div class="ck"><input type="checkbox" name="news" id="news"><label for="news" style="margin:0">以后有适合我的活动，请通知我（可随时取消）</label></div>
       <button class="btn" type="submit">提交报名（通过 WhatsApp 发送）</button>
     </form>
+    <div id="ok" class="card" style="display:none;border:2px solid #7a3fa0"><p><b>还差一步！</b>请在 WhatsApp 里按「发送」，我们回复确认后才算报名成功。</p><p>没打开 WhatsApp？点下面按钮，或复制内容发到 WhatsApp 0410 931 872。</p><a id="wa" class="btn" target="_blank" rel="noopener">打开 WhatsApp 发送</a> <button type="button" class="btn ghost" id="cp">复制报名内容</button><textarea id="tx" readonly style="width:100%;height:120px;margin-top:8px"></textarea></div>
     <p class="note">您的资料只用于本次活动和您同意的活动通知，不会转给他人。</p>
   </div>
 
@@ -152,11 +156,14 @@ form .ck input{width:auto;margin-top:3px}
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(this),L=[];
 L.push('您好，我报名12月5日圣诞晚会开场盛装合唱《友谊地久天长》');
 [['name','姓名'],['phone','电话'],['attire','民族/盛装'],['n','合唱人数'],['ages','年龄段']].forEach(function(k){var v=(d.get(k[0])||'').trim();if(v)L.push(k[1]+'：'+v)});
+var P=[];for(var i=2;d.get('p'+i)!==null;i++)P.push((d.get('p'+i)||'').trim());if(P.length)L.push('同伴姓名：'+P.join('、'));
 L.push('有18岁以下成员（家长同意并陪同）：'+(d.get('pc')?'是':'否'));
 L.push('注册 GR 义工（得好人分）：'+(d.get('vol')?'是':'否'));
 L.push('以后活动通知我：'+(d.get('news')?'是':'否'));
 L.push('（Grace Rock）');
-window.open('https://wa.me/61410931872?text='+encodeURIComponent(L.join('\n')),'_blank');});
+var T=L.join('\n'),U='https://wa.me/61410931872?text='+encodeURIComponent(T);document.getElementById('tx').value=T;document.getElementById('wa').href=U;var o=document.getElementById('ok');o.style.display='block';o.scrollIntoView({behavior:'smooth',block:'center'});try{window.open(U,'_blank')}catch(x){}});
+document.getElementById('cp').addEventListener('click',function(){var t=document.getElementById('tx');t.select();try{document.execCommand('copy')}catch(x){}try{navigator.clipboard.writeText(t.value).catch(function(){})}catch(x){}this.textContent='已复制';});
 </script>
+<script>(function(){var m=document.getElementById('more'),F=m.closest('form'),E=F.elements;function cnt(){var n=E.n?(+E.n.value||1):(+E.ad.value||0)+(+E.kid.value||0);return Math.max(0,Math.min(20,n-1))}function draw(){var k=cnt(),h=m.querySelectorAll('input').length;for(var i=h;i<k;i++){var l=document.createElement('label');l.textContent='第 # 位姓名（必填）'.replace('#',i+2);var x=document.createElement('input');x.name='p'+(i+2);x.required=true;m.appendChild(l);m.appendChild(x)}while(m.querySelectorAll('input').length>k){m.removeChild(m.lastChild);m.removeChild(m.lastChild)}}['n','ad','kid'].forEach(function(n){if(E[n])E[n].addEventListener('input',draw)});draw()})();</script>
 </body>
 </html>
