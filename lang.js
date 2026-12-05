@@ -60,7 +60,43 @@
       box.appendChild(b);
     });
     var slot = document.querySelector('[data-lang-slot]');
-    if (slot) { box.className = 'slot'; slot.replaceChildren(box); } else { document.documentElement.classList.add('gr-lang-fixed'); document.body.appendChild(box); }
+    var home = homeLink();
+    if (slot) {
+      box.className = 'slot';
+      slot.replaceChildren(box);
+      if (home) {
+        /* Header pages: the pill takes the place of the small logo link on the left. */
+        home.className = 'inbar';
+        var logo = document.querySelector('a.home');
+        if (logo) logo.replaceWith(home); else slot.parentNode.insertBefore(home, slot);
+      }
+    } else {
+      document.documentElement.classList.add('gr-lang-fixed');
+      if (home) document.body.appendChild(home);
+      document.body.appendChild(box);
+    }
+  }
+  /* Every sub-page gets a "‹ 主页 / ‹ Home" pill back to the main homepage
+     (top-left, or beside the language pill when the page has a header slot).
+     Not shown on the homepages themselves, nor where the page already has its own top back link (a.back). */
+  function homeLink() {
+    var path = location.pathname;
+    if (/^\/(preview\/)?(index\.html|en\.html)?$/.test(path) || document.querySelector('a.back')) return null;
+    var css = document.createElement('style');
+    css.textContent =
+      '#gr-home{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:2147483000;display:inline-flex;align-items:center;' +
+      'gap:4px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:#efe9e1;color:#1e1d1b;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.10);' +
+      'font:500 16px/1 "Noto Serif SC","Songti SC","STSong",Georgia,serif}' +
+      '#gr-home:hover{background:#fff}#gr-home:focus-visible{outline:2px solid #a8865a;outline-offset:2px}' +
+      '#gr-home b{font-size:20px;font-weight:400;margin-top:-2px}' +
+      '#gr-home.inbar{position:static;flex:none}';
+    document.head.appendChild(css);
+    var a = document.createElement('a');
+    a.id = 'gr-home';
+    a.href = cur === 'en' ? '/preview/en.html' : '/preview/index.html';
+    a.innerHTML = '<b aria-hidden="true">\u2039</b>' + (cur === 'en' ? 'Home' : '主页');
+    a.setAttribute('aria-label', cur === 'en' ? 'Back to Grace Rock home' : '返回雅实主页');
+    return a;
   }
   /* Event tags with data-end-date="YYYY-MM-DD" switch to 已结束 / Ended after that day (Sydney time). */
   function ended() {
