@@ -2,8 +2,8 @@
    Network first for everything on this site, so visitors always get the
    latest page when they are online. The cache is only a fallback for when
    the phone is offline. Other sites (fonts, maps, chat) are not touched. */
-var CACHE = 'gracerock-v1';
-var CORE = ['/preview/', '/preview/en.html', '/lang.js', '/share.js', '/pwa.js',
+var CACHE = 'gracerock-v2';
+var CORE = ['/', '/en.html', '/lang.js', '/share.js', '/pwa.js',
   '/icons/icon-192.png', '/manifest.webmanifest'];
 
 self.addEventListener('install', function (e) {
@@ -33,7 +33,7 @@ self.addEventListener('fetch', function (e) {
       return caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then(function (hit) {
         if (hit) return hit;
         if (req.mode === 'navigate') {
-          return caches.match(/^\/preview\/.*en/.test(url.pathname) || /-en\.html$/.test(url.pathname) ? '/preview/en.html' : '/preview/');
+          return caches.match(/^\/en\.html/.test(url.pathname) || /-en\.html$/.test(url.pathname) ? '/en.html' : '/');
         }
         return Response.error();
       });
