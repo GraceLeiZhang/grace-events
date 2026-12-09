@@ -166,6 +166,7 @@ footer{text-align:center;font-size:13px;color:var(--sub);margin-top:32px}
       <label class="agree" style="margin-top:10px"><input type="checkbox" id="ok">I have read and agree to the rules above, and agree that Grace Rock keeps my details for member services.</label>
       <p class="err" id="err" hidden></p>
       <button class="btn" type="submit" data-via="wa">Send via WhatsApp</button>
+      <button class="btn" type="submit" data-via="wx" style="background:#07c160;color:#fff;border-color:#07c160">Send by WeChat</button>
       <button class="btn alt" type="submit" data-via="mail">Send via email</button>
       <p class="muted" style="font-size:13px;margin-top:10px">Grace Rock will reply with your ID within 2 business days. If WhatsApp won't open inside WeChat, add WeChat <b>leigracezhang</b>.</p>
     </form>
@@ -207,7 +208,7 @@ function GRList(email,name){if(!ML_FORM)return;try{var d=new FormData();d.append
     L.push('Opportunity & offer alerts: '+(news?'YES ('+new Date().toLocaleString('en-AU',{timeZone:'Australia/Sydney'})+')':'no'));
     if(news)GRList(v('email'),v('name'));
     var t=L.join('\n');
-    location.href=via==='mail'?'mailto:leigrace@gmail.com?subject='+encodeURIComponent('Join Grace Rock: '+names[r]+' · '+v('name'))+'&body='+encodeURIComponent(t):'https://wa.me/61410931872?text='+encodeURIComponent(t);
+    if(via==='wx'&&window.grWeChat){window.grWeChat(t);return}location.href=via==='mail'?'mailto:leigrace@gmail.com?subject='+encodeURIComponent('Join Grace Rock: '+names[r]+' · '+v('name'))+'&body='+encodeURIComponent(t):'https://wa.me/61410931872?text='+encodeURIComponent(t);
   });
 })();
 </script>

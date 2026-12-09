@@ -166,6 +166,7 @@ footer{text-align:center;font-size:13px;color:var(--sub);margin-top:32px}
       <label class="agree" style="margin-top:10px"><input type="checkbox" id="ok">我已阅读并同意上面的规则，同意雅实保存我的资料用于会员服务。</label>
       <p class="err" id="err" hidden></p>
       <button class="btn" type="submit" data-via="wa">用 WhatsApp 发送</button>
+      <button class="btn" type="submit" data-via="wx" style="background:#07c160;color:#fff;border-color:#07c160">用微信发送</button>
       <button class="btn alt" type="submit" data-via="mail">用邮件发送</button>
       <p class="muted" style="font-size:13px;margin-top:10px">发送后，Grace Rock 会在 2 个工作日内回复你的会员号。在微信里打不开 WhatsApp，请加微信 <b>leigracezhang</b>。</p>
     </form>
@@ -207,7 +208,7 @@ function GRList(email,name){if(!ML_FORM)return;try{var d=new FormData();d.append
     L.push('接收赚钱机会和优惠通知：'+(news?'同意（'+new Date().toLocaleString('zh-CN',{timeZone:'Australia/Sydney'})+'）':'不需要'));
     if(news)GRList(v('email'),v('name'));
     var t=L.join('\n');
-    location.href=via==='mail'?'mailto:leigrace@gmail.com?subject='+encodeURIComponent('加入雅实：'+names[r]+' · '+v('name'))+'&body='+encodeURIComponent(t):'https://wa.me/61410931872?text='+encodeURIComponent(t);
+    if(via==='wx'&&window.grWeChat){window.grWeChat(t);return}location.href=via==='mail'?'mailto:leigrace@gmail.com?subject='+encodeURIComponent('加入雅实：'+names[r]+' · '+v('name'))+'&body='+encodeURIComponent(t):'https://wa.me/61410931872?text='+encodeURIComponent(t);
   });
 })();
 </script>
