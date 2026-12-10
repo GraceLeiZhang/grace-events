@@ -9,7 +9,7 @@
 
   var KEY = 'gracerock-install-hint';
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
-  var home = /^\/preview\/(index\.html|en\.html)?$/.test(location.pathname);
+  var home = /^\/(index\.html|en\.html)?$/.test(location.pathname);
   var ua = navigator.userAgent;
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var android = /Android/.test(ua);

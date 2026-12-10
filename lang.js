@@ -72,3 +72,12 @@
   function init() { build(); ended(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+// WeChat button next to every WhatsApp-Grace link (see wechat.js)
+(function () {
+  var me = document.currentScript && document.currentScript.src;
+  if (!me) return;
+  var s = document.createElement('script');
+  s.src = me.replace(/[^/]*$/, '') + 'wechat.js?v=1';
+  s.async = true;
+  document.head.appendChild(s);
+})();
