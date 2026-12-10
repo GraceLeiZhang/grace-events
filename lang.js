@@ -93,7 +93,7 @@
     document.head.appendChild(css);
     var a = document.createElement('a');
     a.id = 'gr-home';
-    a.href = cur === 'en' ? '/preview/en.html' : '/preview/index.html';
+    a.href = cur === 'en' ? '/en.html' : '/index.html';
     a.innerHTML = '<b aria-hidden="true">\u2039</b>' + (cur === 'en' ? 'Home' : '主页');
     a.setAttribute('aria-label', cur === 'en' ? 'Back to Grace Rock home' : '返回雅实主页');
     return a;
@@ -107,4 +107,13 @@
   }
   function init() { build(); ended(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+// WeChat button next to every WhatsApp-Grace link (see wechat.js)
+(function () {
+  var me = document.currentScript && document.currentScript.src;
+  if (!me) return;
+  var s = document.createElement('script');
+  s.src = me.replace(/[^/]*$/, '') + 'wechat.js?v=1';
+  s.async = true;
+  document.head.appendChild(s);
 })();
