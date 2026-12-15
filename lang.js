@@ -80,8 +80,7 @@
      (top-left, or beside the language pill when the page has a header slot).
      Not shown on the homepages themselves, nor where the page already has its own top back link (a.back). */
   function homeLink() {
-    var path = location.pathname;
-    if (/^\/(preview\/)?(index\.html|en\.html)?$/.test(path) || document.querySelector('a.back')) return null;
+    if (isHome() || document.querySelector('a.back')) return null;
     var css = document.createElement('style');
     css.textContent =
       '#gr-home{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:2147483000;display:inline-flex;align-items:center;' +
@@ -105,7 +104,46 @@
       if (el.getAttribute('data-end-date') < td) { el.textContent = cur === 'en' ? 'Ended · thank you' : '已结束 · 感谢参与'; el.classList.add('ended'); }
     });
   }
-  function init() { build(); ended(); }
+  function isHome() { return /^\/(preview\/)?(index\.html|en\.html)?$/.test(location.pathname); }
+  /* Bottom of every sub-page: the company name in the footer links home, plus two buttons,
+     one to the homepage and one to the page's own section (events / partners). */
+  function footNav() {
+    if (isHome() || document.getElementById('gr-foot')) return;
+    var en = cur === 'en', home = en ? '/en.html' : '/index.html', p = location.pathname, sec = null;
+    if (/^\/(events\/|shuiyunjian|yunnan|twins-festival|hani-dance)/.test(p)) sec = ['#now', en ? 'Events' : '活动'];
+    else if (/^\/paintball/.test(p)) sec = ['#recap', en ? 'Past events' : '活动回顾'];
+    else if (/^\/(partners|stories|opps)\//.test(p)) sec = ['#partners', en ? 'Partners' : '推荐伙伴'];
+    var css = document.createElement('style');
+    css.textContent =
+      '#gr-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:640px;margin:28px auto 8px;padding:0 16px}' +
+      '#gr-foot a{flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:999px;' +
+      'background:#efe9e1;color:#1e1d1b;text-decoration:none;font:500 16px/1.2 "Noto Serif SC","Songti SC","STSong",Georgia,serif}' +
+      '#gr-foot a:hover{background:#e6ddd1}#gr-foot a:focus-visible{outline:2px solid #a8865a;outline-offset:2px}' +
+      'a.gr-brand{color:inherit;text-decoration:underline;text-underline-offset:3px}';
+    document.head.appendChild(css);
+    var nav = document.createElement('nav');
+    nav.id = 'gr-foot';
+    nav.setAttribute('aria-label', en ? 'Back to home' : '返回主页');
+    var links = [[home, en ? '‹ Grace Rock home' : '‹ 回雅实主页']];
+    if (sec) links.push([home + sec[0], '‹ ' + (en ? 'Back to ' : '回') + sec[1]]);
+    links.forEach(function (l) { var a = document.createElement('a'); a.href = l[0]; a.textContent = l[1]; nav.appendChild(a); });
+    var foot = document.querySelector('footer');
+    if (foot) {
+      foot.parentNode.insertBefore(nav, foot);
+      /* The first "Grace Rock Group" / "Grace Rock" / "雅实" in the footer becomes a link home. */
+      var w = document.createTreeWalker(foot, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) {
+        if (n.parentNode.closest('a')) continue;
+        var m = n.nodeValue.match(/(雅实 )?Grace Rock( Group)?|雅实/);
+        if (!m) continue;
+        var after = n.splitText(m.index); after.splitText(m[0].length);
+        var a = document.createElement('a'); a.className = 'gr-brand'; a.href = home; a.textContent = m[0];
+        after.replaceWith(a);
+        break;
+      }
+    } else document.body.appendChild(nav);
+  }
+  function init() { build(); ended(); footNav(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 // WeChat button next to every WhatsApp-Grace link (see wechat.js)
