@@ -45,6 +45,7 @@ footer{text-align:center;font-size:12px;opacity:.75;margin-top:24px}
 @keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
 .fx i.s{animation:tw 2.4s ease-in-out infinite;top:auto}
 @keyframes tw{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1.2)}}
+
 @media (prefers-reduced-motion:reduce){.fx{display:none}.card,.letter{animation:none}}
 </style>
 </head>
@@ -68,7 +69,7 @@ footer{text-align:center;font-size:12px;opacity:.75;margin-top:24px}
     <p class="msg" id="msg" role="status"></p>
     <p class="tip">In WeChat: tap Create, then ··· at the top right → Send to Chat. Or long-press the card image to send it as a picture.</p>
   </div>
-  <p class="other">Other card:<a href="new-year-en.html">🎆 Happy New Year 2027</a></p>
+  <p class="other">More cards: <a href="new-year-en.html">🎆 Happy New Year 2027</a> · <a href="classmates-en.html">💜 Dear Classmates</a></p>
   <footer>© Grace Rock Group · Together, We Flourish<div style="margin-top:6px"><a href="../privacy-en.html">Privacy</a> · <a href="../disclaimer-en.html">Disclaimer</a></div></footer>
 </main>
 <script>
@@ -98,7 +99,7 @@ footer{text-align:center;font-size:12px;opacity:.75;margin-top:24px}
     if(kind==='spark'){
       var sz=2+r*4; e.className='s'; e.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;background:'+(i%3?'#f3d27a':'#e4d9f2')+';animation-delay:'+(Math.random()*2.4)+'s';
     }else{
-      var pet=i%3===0, sz2=pet?8+r*6:3+r*5;
+      var pet=kind==='petal'||i%3===0, sz2=pet?8+r*6:3+r*5;
       e.className=pet?'p':''; e.style.cssText='left:'+(Math.random()*100)+'%;width:'+sz2+'px;height:'+(pet?sz2*.6:sz2)+'px;'+(pet?'':'background:#fff;opacity:'+(.4+r*.5)+';')+'--dx:'+(Math.random()*80-40)+'px;animation-duration:'+(7+Math.random()*8)+'s;animation-delay:-'+(Math.random()*12)+'s';
     }
     fx.appendChild(e);

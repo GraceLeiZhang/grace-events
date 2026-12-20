@@ -45,6 +45,7 @@ footer{text-align:center;font-size:12px;opacity:.75;margin-top:24px}
 @keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
 .fx i.s{animation:tw 2.4s ease-in-out infinite;top:auto}
 @keyframes tw{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1.2)}}
+
 @media (prefers-reduced-motion:reduce){.fx{display:none}.card,.letter{animation:none}}
 </style>
 </head>
@@ -68,7 +69,7 @@ footer{text-align:center;font-size:12px;opacity:.75;margin-top:24px}
     <p class="msg" id="msg" role="status"></p>
     <p class="tip">微信里：先点「生成」，再点右上角 ··· →「发送给朋友」。也可以长按上面的卡片图片，直接发图。</p>
   </div>
-  <p class="other">另一张卡：<a href="new-year.html">🎆 2027 新年快乐</a></p>
+  <p class="other">更多贺卡：<a href="new-year.html">🎆 2027 新年快乐</a> · <a href="classmates.html">💜 致老同学</a></p>
   <footer>© 雅实 Grace Rock Group · 携手同行，共创美好<div style="margin-top:6px"><a href="../privacy.html">隐私政策</a> · <a href="../disclaimer.html">免责声明</a></div></footer>
 </main>
 <script>
@@ -98,7 +99,7 @@ footer{text-align:center;font-size:12px;opacity:.75;margin-top:24px}
     if(kind==='spark'){
       var sz=2+r*4; e.className='s'; e.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;background:'+(i%3?'#f3d27a':'#e4d9f2')+';animation-delay:'+(Math.random()*2.4)+'s';
     }else{
-      var pet=i%3===0, sz2=pet?8+r*6:3+r*5;
+      var pet=kind==='petal'||i%3===0, sz2=pet?8+r*6:3+r*5;
       e.className=pet?'p':''; e.style.cssText='left:'+(Math.random()*100)+'%;width:'+sz2+'px;height:'+(pet?sz2*.6:sz2)+'px;'+(pet?'':'background:#fff;opacity:'+(.4+r*.5)+';')+'--dx:'+(Math.random()*80-40)+'px;animation-duration:'+(7+Math.random()*8)+'s;animation-delay:-'+(Math.random()*12)+'s';
     }
     fx.appendChild(e);
