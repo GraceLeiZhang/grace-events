@@ -133,6 +133,7 @@ dt{color:var(--muted)}dd{margin:0}
 .ev{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:var(--surface);border-radius:8px;padding:12px 14px;margin:0 0 10px;text-decoration:none;color:var(--ink)}
 .ev .d{text-align:center;color:var(--gc,var(--jac));font-family:var(--display);line-height:1.2}
 .ev .d b{display:block;font-size:24px}
+.ev.big{border:2px solid var(--jac)}.ev.big .d,.ev.big .t span{font-weight:700;color:var(--jac-deep)}.ev.big .t b{font-size:18px;font-weight:800}
 .ev .t{min-width:0}.ev .t b{display:block;font-family:var(--display);font-size:16px}.ev .t span{font-size:13px;color:var(--muted)}
 .ev .chip{display:inline-block;font-size:11.5px;background:var(--gt,var(--mist));color:var(--gc,var(--jac-deep));border:1px solid var(--gc,var(--jac));border-radius:4px;padding:0 8px;margin-bottom:2px}
 .copied{font-size:12.5px;color:var(--gc,var(--jac-deep))}
@@ -507,7 +508,7 @@ const RICH={
   {m:"Nov",d:"15",y:"Sun",chip:"Community · join Grace",t:"Flannel Flowers on Sydney's Southern Coast",s:"Kamay National Park walk · led by Mr Cai · 4–8 km · 10am",u:"https://gracerock.com.au/events/kamay-walk-en.html",ts:"2026-11-15"},
   {m:"Nov",d:"21",y:"Sat",chip:"Community pick",t:"Burwood Plant Fair & Carnivorous Plant Show",s:"AUSCPS Spring Show · Woodstock Community Centre · 9am–3pm",u:"https://gracerock.com.au/events/plant-fair-en.html",ts:"2026-11-21"},
   {m:"Jan",d:"12",y:"2027",chip:"Group Confirmed · Waitlist Open",t:"Shui Yun Jian family getaway",s:"Prawning, boating, whole roast lamb · 3 days, 2 nights",u:"https://gracerock.com.au/shuiyunjian-en.html",ts:"2027-01-12"},
-  {m:"2027",d:"Apr",y:"School hols",chip:"Family · Registering interest",t:"Across the Tropic of Cancer · Yunnan",s:"A family adventure from Shanghai to Yunnan · School holidays",u:"https://gracerock.com.au/yunnan-april-en.html",ts:"2027-04-01",so:"2027-01-13"},
+  {m:"2027",d:"Apr",y:"School hols",chip:"Family · Registering interest",t:"Across the Tropic of Cancer · Yunnan",s:"A family adventure from Shanghai to Yunnan · School holidays",u:"https://gracerock.com.au/yunnan-april-en.html",ts:"2027-04-01",big:1},
   {m:"Oct",d:"7",y:"2026",chip:"Past event",t:"Paintball battle",s:"Die Hard Indoor Paintball · Turrella",u:"https://gracerock.com.au/paintball-en.html",ts:"2026-10-07"}]},
  "People & Tech · AI":{intro:"AI, science and education: learning and using them together.",events:[{m:"Nov",d:"18",y:"Wed",chip:"Community pick · Online",t:"Beyond Tutoring: AI for Parents (Session 1)",s:"Innworks · Parents of kids 6–15 · 8–9pm · A$10",u:"https://gracerock.com.au/events/innworks-ai-en.html",ts:"2026-11-18",exp:"2026-12-02"},{m:"Nov",d:"25",y:"Wed",chip:"Community pick · Online",t:"Beyond Tutoring: AI for Parents (Session 2)",s:"Innworks · Hands-on AI projects · 8–9pm · A$15",u:"https://gracerock.com.au/events/innworks-ai-en.html",ts:"2026-11-25",exp:"2026-12-02"}],cards:[
   {logo:"assets/tj-academy-logo.png",tag:"My child’s tutor · Education",n:"TJ Academy",lab:"Grace’s pick · Listed free",tried:1,why:"Grace’s child has studied with Ms Hu since about 2020. Flexible lessons: 60 minutes can become 45, with fees adjusted.",rel:"Listed free · Partnership terms TBC",perk:"Offer TBC.",sub:"Ms Hu (胡老师) · Writing · OC · Selective · Chatswood",
@@ -519,8 +520,7 @@ const RICH={
  "People & Soul · Art":{intro:"Art to nourish the spirit; words to keep the stories.",events:[
   {m:"NOV",d:"20",y:"closes",chip:"Community · Melbourne VIC",t:"headspace Syndal youth volunteers",s:"Ages 18–25, bilingual · 2027 · EOI closes 20 Nov",u:"https://gracerock.com.au/events/headspace-syndal-en.html",ts:"2026-11-20",exp:"2026-11-20"},
   {m:"Nov",d:"22",y:"Sun",chip:"Community pick · Summer Hill",t:"Zen Tea Book Club · one tea, one book",s:"Mindful Peace Academy · Every other Sunday 10:30am–12:30pm · Chinese & English",u:"https://gracerock.com.au/events/zencha-reading-en.html",ts:"2026-11-22",exp:"2026-11-22"},
-  {m:"Feb",d:"18",y:"2027",chip:"Grace performs · Reserve now",t:"Dance Rhythms of the Orient",s:"Sydney Chinese Dance Group · Bankstown Sports Club · 7:30pm",u:"https://gracerock.com.au/events/wuyun-dongfang-en.html",ts:"2027-02-18",exp:"2027-02-18"},
-  {m:"Feb",d:"28",y:"2027",chip:"Grace performs · Reserve now",t:"Dance Rhythms of the Orient",s:"Sydney Chinese Dance Group · Canterbury League Club · 4:00pm",u:"https://gracerock.com.au/events/wuyun-dongfang-en.html",ts:"2027-02-28",exp:"2027-02-28"}]}
+  {m:"Feb",d:"18·28",y:"2027",chip:"Grace performs · Reserve now",t:"Dance Rhythms of the Orient",s:"18 Feb Bankstown 7:30pm · 28 Feb Canterbury 4:00pm",u:"https://gracerock.com.au/events/wuyun-dongfang-en.html",ts:"2027-02-28",exp:"2027-02-28"}]}
 };
 function richCard(c,sec){const el=document.createElement('article');el.className='rich';
  let h='';
@@ -541,7 +541,7 @@ function richCard(c,sec){const el=document.createElement('article');el.className
    try{navigator.clipboard.writeText(v).then(done,()=>{msg.hidden=false;msg.textContent=(pc?'Promo code: ':'WeChat ID: ')+v})}catch(_){msg.hidden=false;msg.textContent=(pc?'Promo code: ':'WeChat ID: ')+v}}
   if(b.dataset.qr){el.querySelector('.qr').scrollIntoView({behavior:'smooth',block:'center'})}});
  return el}
-function events(list){const f=document.createDocumentFragment();list.forEach(e=>{const a=document.createElement(e.u?'a':'div');a.className='ev';if(e.u){a.href=e.u;a.target='_blank';a.rel='noopener'}
+function events(list){const f=document.createDocumentFragment();list.forEach(e=>{const a=document.createElement(e.u?'a':'div');a.className='ev'+(e.big?' big':'');if(e.u){a.href=e.u;a.target='_blank';a.rel='noopener'}
  a.innerHTML=`<div class="d">${e.m}<b>${e.d}</b>${e.y}</div><div class="t"><span class="chip">${e.chip}</span><b>${e.t}</b><span>${e.s}</span></div>`;f.appendChild(a)});return f}
 const J=t=>({k:'join-'+t,n:'Join us',s:'Become a partner',c:t+' · Businesses · Personal services',m:'＋',bg:'#7a5ba8',d:'I only recommend businesses I have experienced and truly trust. Businesses Grace trusts are listed free as “Grace’s pick · Listed free”.',o:'WeChat: leigracezhang',nr:1,ghost:1});
 function grid(items){const g=document.createElement('div');g.className='logos',td=new Date(Date.now()+11*36e5).toISOString().slice(0,10);
@@ -574,7 +574,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!veil.hidden)shut()
 
 
 {let now=new Date(Date.now()+11*36e5).toISOString().slice(0,10);const all=Object.values(RICH).flatMap(r=>r.events||[]).filter(e=>!e.exp||e.exp>=now);
- up=all.filter(e=>!e.ts||e.ts>=now).sort((a,b)=>(a.so||a.ts||'9').localeCompare(b.so||b.ts||'9')),done=all.filter(e=>e.ts&&e.ts<now).sort((a,b)=>b.ts.localeCompare(a.ts));
+ up=all.filter(e=>!e.ts||e.ts>=now).sort((a,b)=>(a.ts||'9').localeCompare(b.ts||'9')),done=all.filter(e=>e.ts&&e.ts<now).sort((a,b)=>b.ts.localeCompare(a.ts));
  const L=document.getElementById('ev-list');L.appendChild(events(up));
  if(done.length){const h=document.createElement('p');h.className='ev-past';h.textContent='Past Events';L.appendChild(h);L.appendChild(events(done.map(e=>({...e,chip:'Past event'}))))}}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-copy-grace]');if(!a)return;e.preventDefault();const m=document.getElementById('enq-copied'),v=a.dataset.copyGrace;
