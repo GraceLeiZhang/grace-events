@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"><link rel="alternate" hreflang="zh" href="new-year.html"><link rel="alternate" hreflang="en" href="new-year-en.html"><script src="../lang.js"></script><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1e1533"><link rel="icon" type="image/png" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="雅实"><script src="/pwa.js" defer></script>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 新年快乐 · 雅实 Grace Rock</title>
+<meta name="description" content="新的一年，愿你身体健康，家庭幸福。2027，继续携手同行，共创美好。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="雅实 Grace Rock Group">
+<meta property="og:title" content="2027 新年快乐 · 雅实 Grace Rock">
+<meta property="og:description" content="新的一年，愿你身体健康，家庭幸福。2027，继续携手同行，共创美好。">
+<meta property="og:url" content="https://gracerock.com.au/greetings/new-year.html">
+<meta property="og:image" content="https://gracerock.com.au/greetings/img/og-new-year.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#1e1533,#4f3478 70%,#b49ae0);color:#fff;font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.7;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:56px 16px 40px}
+.card{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:pop .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:scale(.9) rotate(-2deg)}to{opacity:1;transform:none}}
+.letter{margin:22px 0 0;padding:22px 20px;border-radius:18px;background:#fdfbff;color:#3b2a52;font-family:"Songti SC","Noto Serif SC",serif;font-size:17px;text-align:center;animation:pop .9s .25s both}
+.letter h1{margin:0 0 10px;font-size:24px;color:#4f3478;letter-spacing:.06em}
+.dear{display:none;margin:0 0 6px;font-weight:700;color:#6a4fa0}
+.sign{margin:14px 0 0;font-size:15px;color:#6a4fa0}
+.via{display:none;font-size:12px;color:#9a8cb0;margin-top:4px}
+.box{margin:22px 0 0;padding:16px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.box h2{margin:0 0 10px;font-size:16px;text-align:center;letter-spacing:.04em}
+label{display:block;font-size:13px;opacity:.85;margin:8px 0 4px}
+input{width:100%;padding:11px 12px;border-radius:10px;border:0;font-size:16px;color:#3b2a52}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.row a,.row button{flex:1 1 120px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.row .pri{background:#f3d27a;border-color:#f3d27a;color:#3b2566}
+.row .wa{background:#25d366;border-color:#25d366}
+.msg{min-height:20px;margin:8px 0 0;font-size:13px;text-align:center;color:#d8f5c8}
+.tip{margin:8px 0 0;font-size:13px;opacity:.8}
+.other{text-align:center;margin:22px 0 0;font-size:15px}
+.other a,footer a{color:#fff}
+.home{display:block;margin:18px auto 0;width:max-content;padding:10px 22px;border-radius:99px;background:rgba(255,255,255,.15);color:#fff;text-decoration:none;font-size:14px}
+footer{text-align:center;font-size:12px;opacity:.75;margin-top:24px}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fx i{position:absolute;top:-20px;border-radius:50%;animation:fall linear infinite}
+.fx i.p{border-radius:60% 0 60% 0;background:#b49ae0}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
+.fx i.s{animation:tw 2.4s ease-in-out infinite;top:auto}
+@keyframes tw{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1.2)}}
+
+@media (prefers-reduced-motion:reduce){.fx{display:none}.card,.letter{animation:none}}
+</style>
+</head>
+<body>
+<div class="fx" aria-hidden="true" data-fx="spark"></div>
+<main>
+  <img class="card" src="img/new-year.jpg" width="1080" height="1350" alt="雅实 Grace Rock 2027 新年贺卡">
+  <div class="letter">
+    <p class="dear" id="dear"></p>
+    <h1>🎆 2027 新年快乐</h1>
+    <p style="margin:0">新的一年，<br>愿你身体健康，家庭幸福，<br>心中有光，脚下有路。<br>2027，我们继续携手同行，共创美好。</p>
+    <p class="sign" id="sign">Grace Lei Zhang<br>与雅实 Grace Rock 全体</p>
+    <p class="via" id="via">贺卡来自 雅实 Grace Rock</p>
+  </div>
+  <div class="box">
+    <h2>做一张专属贺卡</h2>
+    <label for="to">朋友称呼（可不填）</label><input id="to" maxlength="30" placeholder="如：王阿姨">
+    <label for="me">你的名字（可不填）</label><input id="me" maxlength="30" placeholder="如：小明一家">
+    <div class="row"><button class="pri" id="go" type="button">生成</button></div>
+    <div class="row"><a class="wa" id="wa" href="#" target="_blank" rel="noopener">发 WhatsApp</a><button id="cp" type="button">复制链接</button><a id="sv" href="img/new-year.jpg" download="GraceRock-new-year.jpg">保存图片</a></div>
+    <p class="msg" id="msg" role="status"></p>
+    <p class="tip">微信里：先点「生成」，再点右上角 ··· →「发送给朋友」。也可以长按上面的卡片图片，直接发图。</p>
+  </div>
+  <p class="other">更多贺卡：<a href="christmas.html">🎄 圣诞快乐</a> · <a href="classmates.html">💜 致老同学</a></p>
+  <footer>© 雅实 Grace Rock Group · 携手同行，共创美好<div style="margin-top:6px"><a href="../privacy.html">隐私政策</a> · <a href="../disclaimer.html">免责声明</a></div></footer>
+</main>
+<script>
+(function(){
+  var BASE='https://gracerock.com.au/greetings/new-year.html', WA='🎆 新年快乐！送你一张 2027 新年卡：', DEAR='亲爱的', COLON='：', FROM='{f} 敬上', DONE='已复制，粘贴到微信或 WhatsApp 即可';
+  var q=new URLSearchParams(location.search), to=(q.get('to')||'').slice(0,30), me=(q.get('from')||'').slice(0,30);
+  var $=function(i){return document.getElementById(i)};
+  $('to').value=to; $('me').value=me;
+  function link(){var s=new URLSearchParams(); if(to)s.set('to',to); if(me)s.set('from',me); var x=s.toString(); return BASE+(x?'?'+x:'');}
+  function show(){
+    var d=$('dear'); d.textContent=to?DEAR+to+COLON:''; d.style.display=to?'block':'none';
+    if(me){$('sign').textContent=FROM.replace('{f}',me); $('via').style.display='block';}
+    else{$('sign').innerHTML='Grace Lei Zhang<br>与雅实 Grace Rock 全体'; $('via').style.display='none';}
+    $('wa').href='https://wa.me/?text='+encodeURIComponent(WA+'\n'+link());
+    try{history.replaceState(null,'',location.pathname+link().slice(BASE.length));}catch(e){}
+  }
+  $('go').onclick=function(){to=$('to').value.trim().slice(0,30); me=$('me').value.trim().slice(0,30); show(); $('dear').scrollIntoView({behavior:'smooth',block:'center'});};
+  $('cp').onclick=function(){
+    var text=link(), ok=function(){$('msg').textContent=DONE};
+    function legacy(){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);ok();}
+    try{navigator.clipboard.writeText(text).then(ok,legacy)}catch(e){legacy()}
+  };
+  show();
+  var fx=document.querySelector('.fx'), kind=fx.getAttribute('data-fx'), n=window.innerWidth<600?26:44;
+  for(var i=0;i<n;i++){
+    var e=document.createElement('i'), r=Math.random();
+    if(kind==='spark'){
+      var sz=2+r*4; e.className='s'; e.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;background:'+(i%3?'#f3d27a':'#e4d9f2')+';animation-delay:'+(Math.random()*2.4)+'s';
+    }else{
+      var pet=kind==='petal'||i%3===0, sz2=pet?8+r*6:3+r*5;
+      e.className=pet?'p':''; e.style.cssText='left:'+(Math.random()*100)+'%;width:'+sz2+'px;height:'+(pet?sz2*.6:sz2)+'px;'+(pet?'':'background:#fff;opacity:'+(.4+r*.5)+';')+'--dx:'+(Math.random()*80-40)+'px;animation-duration:'+(7+Math.random()*8)+'s;animation-delay:-'+(Math.random()*12)+'s';
+    }
+    fx.appendChild(e);
+  }
+})();
+</script>
+</body>
+</html>
