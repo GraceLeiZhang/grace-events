@@ -352,6 +352,17 @@ dl.facts{grid-template-columns:1fr;gap:0}dl.facts dt{font-size:12.5px;letter-spa
     <h2>Past events</h2>
     <p class="lede">Events Grace has really run: who they suit and what Grace did for everyone.</p>
     <article class="recap">
+      <img src="assets/kamay-2.jpg" alt="Flannel flowers in Kamay National Park" loading="lazy">
+      <span class="rtag">Community walk · wildflowers</span>
+      <h3>Flannel Flowers on Sydney's Southern Coast</h3>
+      <dl class="facts">
+        <dt>Who it suits</dt><dd>Friends and families who love walking, the sea and wildflowers. 4–8 km, at your own pace.</dd>
+        <dt>What Grace did</dt><dd>Found this free community walk led by Mr Cai, made the bilingual event page and handled sign-ups.</dd>
+        <dt>When</dt><dd>15 Nov 2026 · Kamay National Park (Kurnell) · flannel flowers in full bloom.</dd>
+      </dl>
+      <a class="recap-go" href="events/kamay-walk-en.html">Event page ›</a>
+    </article>
+    <article class="recap">
       <img src="img/paintball/p_gear.jpg" alt="Kids in masks and gear, ready to play" loading="lazy">
       <span class="rtag">Family paintball · run many times since 2018</span>
       <h3>Paintball battle</h3>
@@ -507,7 +518,7 @@ const RICH={
   {"m": "Oct", "d": "31", "y": "Sat", "chip": "Pilot · message Grace to join", "t": "USYD Community Festival + small-group yoga", "s": "10:00 USYD Community Festival · 1:30 Meet Yoga", "u": "https://wa.me/61410931872?text=Hi%20Grace%2C%20I%E2%80%99d%20like%20to%20join%20you%20on%20Saturday%2031%20October%20for%3A%20", "ts": "2026-10-31"},
   {"m": "Nov", "d": "1", "y": "Sun", "chip": "Pilot · message Grace to join", "t": "Gym · ballet · herbal steam · fortune telling", "s": "7:00 Burwood gym (fascia release) · 1:00 Ballet · 2:30 Herbal steam · 3:30 Fortune Teller Jade", "u": "https://wa.me/61410931872?text=Hi%20Grace%2C%20I%E2%80%99d%20like%20to%20join%20you%20on%20Sunday%201%20November%20for%3A%20", "ts": "2026-11-01"},
   {m:"Nov",d:"8",y:"Sun",chip:"Open · join Grace",t:"Under the Jacarandas",s:"静心学堂 spring outdoor day · Parramatta Park · 10:30am–3:30pm",u:"https://gracerock.com.au/events/jingxin-spring-en.html",ts:"2026-11-08"},
-  {m:"Nov",d:"15",y:"Sun",chip:"Community · join Grace",t:"Flannel Flowers on Sydney's Southern Coast",s:"Kamay National Park walk · led by Mr Cai · 4–8 km · 10am",u:"https://gracerock.com.au/events/kamay-walk-en.html",ts:"2026-11-15"},
+  {m:"Nov",d:"15",y:"Sun",chip:"Community · join Grace",t:"Flannel Flowers on Sydney's Southern Coast",s:"Kamay National Park walk · led by Mr Cai · 4–8 km · 10am",u:"https://gracerock.com.au/events/kamay-walk-en.html",pin:1,ts:"2026-11-15"},
   {m:"Nov",d:"21",y:"Sat",chip:"Community pick",t:"Burwood Plant Fair & Carnivorous Plant Show",s:"AUSCPS Spring Show · Woodstock Community Centre · 9am–3pm",u:"https://gracerock.com.au/events/plant-fair-en.html",ts:"2026-11-21"},
   {m:"Jan",d:"12",y:"2027",chip:"Group Confirmed · Waitlist Open",t:"Shui Yun Jian family getaway",s:"Prawning, boating, whole roast lamb · 3 days, 2 nights",u:"https://gracerock.com.au/shuiyunjian-en.html",ts:"2027-01-12"},
   {m:"2027",d:"Apr",y:"School hols",chip:"Family · Registering interest",t:"Across the Tropic of Cancer · Yunnan",s:"A family adventure from Shanghai to Yunnan · School holidays",u:"https://gracerock.com.au/yunnan-april-en.html",ts:"2027-04-01",big:1},
@@ -576,7 +587,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!veil.hidden)shut()
 
 
 {let now=new Date(Date.now()+11*36e5).toISOString().slice(0,10);const all=Object.values(RICH).flatMap(r=>r.events||[]).filter(e=>!e.exp||e.exp>=now);
- up=all.filter(e=>!e.ts||e.ts>=now).sort((a,b)=>(a.ts||'9').localeCompare(b.ts||'9')),done=all.filter(e=>e.ts&&e.ts<now).sort((a,b)=>b.ts.localeCompare(a.ts));
+ up=all.filter(e=>!e.ts||e.ts>=now).sort((a,b)=>(a.ts||'9').localeCompare(b.ts||'9')),done=all.filter(e=>e.ts&&e.ts<now).sort((a,b)=>(b.pin||0)-(a.pin||0)||b.ts.localeCompare(a.ts));
  const L=document.getElementById('ev-list');L.appendChild(events(up));
  if(done.length){const h=document.createElement('p');h.className='ev-past';h.textContent='Past Events';L.appendChild(h);L.appendChild(events(done.map(e=>({...e,chip:'Past event'}))))}}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-copy-grace]');if(!a)return;e.preventDefault();const m=document.getElementById('enq-copied'),v=a.dataset.copyGrace;
