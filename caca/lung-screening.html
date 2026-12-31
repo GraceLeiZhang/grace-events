@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>肺癌筛查 · 自测 | 澳中抗癌协会 CACA</title>
+<meta name="description" content="澳洲国家肺癌筛查项目：50–70岁、吸烟或戒烟不满10年、30包年以上，可免费做低剂量CT。1分钟自测。">
+<meta property="og:title" content="肺癌筛查 · 1分钟自测 | 澳中抗癌协会 CACA">
+<meta property="og:description" content="50–70岁、吸烟或曾吸烟？看看您能否免费做肺部低剂量CT。">
+<meta property="og:url" content="https://gracerock.com.au/caca/lung-screening.html">
+<link rel="icon" type="image/png" href="/icons/favicon-32.png">
+<style>
+:root{--blue:#1f5f8b;--blue2:#e8f1f7;--ink:#1d2329;--ink2:#5a6570;--line:#dde4ea;--ok:#1f7a4a;--warn:#b5352b;--amber:#a86a12}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f5f8fa;color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Roboto,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:600px;margin:0 auto;padding-bottom:30px}
+.draft{background:#fff4d6;color:#7a5200;font-size:12.5px;text-align:center;padding:8px 14px}
+.langs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:12px 10px 4px}
+.langs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 13px;font-size:13.5px;color:var(--ink2);cursor:pointer}
+.langs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+header{background:var(--blue);color:#fff;margin:10px 14px 0;border-radius:10px;padding:24px 20px}
+header .org{font-size:13px;opacity:.85}
+header h1{font-size:25px;line-height:1.35;margin:6px 0 8px}
+header p{font-size:15px;opacity:.95}
+section{background:#fff;margin:14px 14px 0;border-radius:10px;padding:18px;border:1px solid var(--line)}
+h2{font-size:18px;color:var(--blue);margin-bottom:10px}
+ul.ck{list-style:none}
+ul.ck li{padding:6px 0 6px 28px;position:relative;font-size:15px}
+ul.ck li:before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:700}
+.q{margin:14px 0}
+.q b{display:block;font-size:15px;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{flex:1 1 45%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14.5px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.opts input{accent-color:var(--blue)}
+.num{display:flex;gap:10px;flex-wrap:wrap}
+.num label{flex:1 1 45%;font-size:13.5px;color:var(--ink2)}
+.num input{display:block;width:100%;margin-top:4px;padding:10px;font-size:16px;border:1px solid var(--line);border-radius:8px}
+.hint{font-size:12.5px;color:var(--ink2);margin-top:6px}
+.btn{display:block;width:100%;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:13px;font-size:16px;font-weight:600;margin-top:16px;cursor:pointer}
+#res{display:none;margin-top:16px;border-radius:8px;padding:14px 16px;font-size:15px}
+#res.ok{background:#e7f4ec;border-left:5px solid var(--ok)}
+#res.no{background:#f3f5f7;border-left:5px solid var(--ink2)}
+#res.alert{background:#fbeaea;border-left:5px solid var(--warn)}
+#res.maybe{background:#fdf3e2;border-left:5px solid var(--amber)}
+#res b{display:block;font-size:16px;margin-bottom:4px}
+ol.steps{counter-reset:s;list-style:none}
+ol.steps li{counter-increment:s;padding:8px 0 8px 40px;position:relative;font-size:15px}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;background:var(--blue2);color:var(--blue);font-weight:700;text-align:center;line-height:28px}
+.links a{display:block;padding:11px 0;border-bottom:1px solid var(--line);color:var(--blue);font-size:15px;text-decoration:none}
+.links a:last-child{border:0}
+.links small{display:block;color:var(--ink2);font-size:12.5px}
+.note{font-size:12.5px;color:var(--ink2);margin:16px 18px 0;line-height:1.7}
+footer{text-align:center;font-size:12px;color:var(--ink2);margin-top:18px;line-height:1.8}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="draft" data-t="draft"></div>
+<div class="langs" id="langs"></div>
+
+<header>
+  <div class="org" data-t="org"></div>
+  <h1 data-t="h1"></h1>
+  <p data-t="lead"></p>
+</header>
+
+<section>
+  <h2 data-t="whoH"></h2>
+  <ul class="ck"><li data-t="c1"></li><li data-t="c2"></li><li data-t="c3"></li><li data-t="c4"></li></ul>
+  <p class="hint" data-t="whoNote"></p>
+</section>
+
+<section id="check">
+  <h2 data-t="chkH"></h2>
+  <p class="hint" data-t="chkIntro"></p>
+  <div class="q"><b data-t="q1"></b><div class="num"><label><span data-t="age"></span><input id="age" type="number" inputmode="numeric" min="18" max="110"></label></div></div>
+  <div class="q"><b data-t="q2"></b><div class="opts">
+    <label><input type="radio" name="sym" value="y"><span data-t="yes"></span></label>
+    <label><input type="radio" name="sym" value="n"><span data-t="no"></span></label></div>
+    <p class="hint" data-t="symHint"></p></div>
+  <div class="q"><b data-t="q3"></b><div class="opts">
+    <label><input type="radio" name="sm" value="now"><span data-t="sNow"></span></label>
+    <label><input type="radio" name="sm" value="q10"><span data-t="sQ10"></span></label>
+    <label><input type="radio" name="sm" value="qold"><span data-t="sQold"></span></label>
+    <label><input type="radio" name="sm" value="never"><span data-t="sNever"></span></label></div></div>
+  <div class="q" id="pyq"><b data-t="q4"></b><div class="num">
+    <label><span data-t="cpd"></span><input id="cpd" type="number" inputmode="decimal" min="0"></label>
+    <label><span data-t="yrs"></span><input id="yrs" type="number" inputmode="decimal" min="0"></label></div>
+    <p class="hint" data-t="pyHint"></p></div>
+  <button class="btn" id="go" data-t="go"></button>
+  <div id="res" role="status"></div>
+</section>
+
+<section>
+  <h2 data-t="howH"></h2>
+  <ol class="steps"><li data-t="h1s"></li><li data-t="h2s"></li><li data-t="h3s"></li><li data-t="h4s"></li></ol>
+</section>
+
+<section>
+  <h2 data-t="linkH"></h2>
+  <div class="links">
+    <a href="https://www.health.gov.au/our-work/nlcsp" target="_blank" rel="noopener"><span data-t="l1"></span><small>health.gov.au</small></a>
+    <a href="https://www.health.gov.au/our-work/nlcsp/how-it-works" target="_blank" rel="noopener"><span data-t="l2"></span><small>health.gov.au</small></a>
+    <a href="tel:1800654301"><span data-t="l3"></span><small data-t="l3s"></small></a>
+    <a href="tel:137848"><span data-t="l4"></span><small>quit.org.au</small></a>
+    <a href="tel:131450"><span data-t="l5"></span><small data-t="l5s"></small></a>
+    <a href="https://www.caca-australia.org.au" target="_blank" rel="noopener"><span data-t="l6"></span><small>caca-australia.org.au</small></a>
+  </div>
+</section>
+
+<p class="note" data-t="disc"></p>
+<footer><span data-t="foot"></span><br><span data-t="tech"></span> <a href="https://gracerock.com.au">Grace Rock Group</a></footer>
+</div>
+
+<script>
+var T={
+zh:{name:"简体",draft:"测试版草稿 · 内容待澳中抗癌协会医学专家审核，暂勿转发",org:"澳中抗癌协会 CACA · 健康科普",h1:"肺癌筛查：1 分钟自测",lead:"澳洲政府为高风险人群提供免费肺部低剂量 CT 检查。早发现，治愈机会更大。",
+whoH:"谁可以免费筛查？",c1:"年龄 50 至 70 岁",c2:"没有肺癌的症状或迹象",c3:"正在吸烟，或戒烟不满 10 年",c4:"吸烟史至少 30 包年",whoNote:"已在项目中的人，戒烟满 10 年后仍可继续筛查。不需要先戒烟才能参加。",
+chkH:"条件自测",chkIntro:"按政府公布的条件计算，只作参考，最终由医生确认。不记录任何个人信息。",q1:"1. 您的年龄",age:"年龄（岁）",q2:"2. 最近有没有以下症状？",symHint:"例如：咳嗽持续 3 周以上或加重、咳血、胸痛、气短、声音嘶哑、体重莫名下降。",yes:"有",no:"没有",
+q3:"3. 吸烟情况",sNow:"现在吸烟",sQ10:"已戒烟，不满 10 年",sQold:"已戒烟，满 10 年以上",sNever:"从不吸烟",q4:"4. 吸烟量",cpd:"平均每天几支烟",yrs:"一共吸了几年",pyHint:"包年 = 每天包数 × 吸烟年数（1 包按 20 支算）。戒过又吸的，只算真正吸烟的年数。",go:"查看结果",
+rSym:"<b>请尽快看家庭医生（GP）</b>有症状的人不走筛查流程，应直接看医生检查。不要等。",
+rOk:"<b>您很可能符合免费筛查条件</b>您约有 {py} 包年吸烟史。请预约家庭医生（GP），说明想参加国家肺癌筛查项目（National Lung Cancer Screening Program）。",
+rAge:"<b>目前年龄不在 50–70 岁范围</b>未满 50 岁的，到 50 岁后可以再测。有任何担心，请看医生。",
+rNever:"<b>筛查项目只针对有吸烟史的人</b>从不吸烟的人目前不在项目范围内。有咳嗽等症状或担心，请看医生。",
+rOld:"<b>戒烟满 10 年以上，一般不能新加入</b>如果您已经在项目中，可以继续筛查。不确定的话，请问医生。",
+rPy:"<b>吸烟量约 {py} 包年，未到 30 包年</b>目前可能不符合条件。医生会更仔细地估算，有疑问可以问 GP。戒烟永远不晚：Quitline 13 7848。",
+rMiss:"请先回答以上所有问题。",
+howH:"怎么做筛查？",h1s:"预约家庭医生（GP），确认是否符合条件，开 CT 单。",h2s:"做低剂量 CT：约 10–15 分钟，不打针，躺着举起双手即可。扫描免费（Medicare 支付）。",h3s:"医生收到结果后和您沟通；国家癌症筛查登记处会通过邮件或信件通知下一步。",h4s:"一般每 2 年复查一次，71 岁时结束。部分人需要 3、6 或 12 个月后再查。",
+linkH:"官方信息与帮助",l1:"澳洲政府 · 国家肺癌筛查项目",l2:"筛查流程说明（官方）",l3:"筛查热线 1800 654 301（按 2）",l3s:"周一至周五 8:00–16:30，免费",l4:"戒烟热线 Quitline 13 7848",l5:"免费口译 TIS 131 450",l5s:"可请口译员帮您打以上电话",l6:"澳中抗癌协会官网",
+disc:"本页只作健康科普，不能代替医生的意见，也不是正式的筛查资格评估。自测按澳洲政府公布的条件计算，不由 AI 判断。信息来源：health.gov.au（2026 年 12 月核对）。",foot:"澳中抗癌协会 Chinese Anti-Cancer Association Australia Inc.",tech:"网页技术支持："},
+tw:{name:"繁體",draft:"測試版草稿 · 內容待澳中抗癌協會醫學專家審核，暫勿轉發",org:"澳中抗癌協會 CACA · 健康科普",h1:"肺癌篩查：1 分鐘自測",lead:"澳洲政府為高風險人群提供免費肺部低劑量 CT 檢查。早發現，治癒機會更大。",
+whoH:"誰可以免費篩查？",c1:"年齡 50 至 70 歲",c2:"沒有肺癌的症狀或跡象",c3:"正在吸煙，或戒煙不滿 10 年",c4:"吸煙史至少 30 包年",whoNote:"已在計劃中的人，戒煙滿 10 年後仍可繼續篩查。不需要先戒煙才能參加。",
+chkH:"條件自測",chkIntro:"按政府公佈的條件計算，只作參考，最終由醫生確認。不記錄任何個人資料。",q1:"1. 您的年齡",age:"年齡（歲）",q2:"2. 最近有沒有以下症狀？",symHint:"例如：咳嗽持續 3 週以上或加重、咳血、胸痛、氣短、聲音沙啞、體重莫名下降。",yes:"有",no:"沒有",
+q3:"3. 吸煙情況",sNow:"現在吸煙",sQ10:"已戒煙，不滿 10 年",sQold:"已戒煙，滿 10 年以上",sNever:"從不吸煙",q4:"4. 吸煙量",cpd:"平均每天幾支煙",yrs:"一共吸了幾年",pyHint:"包年 = 每天包數 × 吸煙年數（1 包按 20 支算）。戒過又吸的，只算真正吸煙的年數。",go:"查看結果",
+rSym:"<b>請盡快看家庭醫生（GP）</b>有症狀的人不走篩查流程，應直接看醫生檢查。不要等。",
+rOk:"<b>您很可能符合免費篩查條件</b>您約有 {py} 包年吸煙史。請預約家庭醫生（GP），說明想參加國家肺癌篩查計劃（National Lung Cancer Screening Program）。",
+rAge:"<b>目前年齡不在 50–70 歲範圍</b>未滿 50 歲的，到 50 歲後可以再測。有任何擔心，請看醫生。",
+rNever:"<b>篩查計劃只針對有吸煙史的人</b>從不吸煙的人目前不在計劃範圍內。有咳嗽等症狀或擔心，請看醫生。",
+rOld:"<b>戒煙滿 10 年以上，一般不能新加入</b>如果您已經在計劃中，可以繼續篩查。不確定的話，請問醫生。",
+rPy:"<b>吸煙量約 {py} 包年，未到 30 包年</b>目前可能不符合條件。醫生會更仔細地估算，有疑問可以問 GP。戒煙永遠不晚：Quitline 13 7848。",
+rMiss:"請先回答以上所有問題。",
+howH:"怎麼做篩查？",h1s:"預約家庭醫生（GP），確認是否符合條件，開 CT 單。",h2s:"做低劑量 CT：約 10–15 分鐘，不打針，躺著舉起雙手即可。掃描免費（Medicare 支付）。",h3s:"醫生收到結果後和您溝通；國家癌症篩查登記處會通過電郵或信件通知下一步。",h4s:"一般每 2 年複查一次，71 歲時結束。部分人需要 3、6 或 12 個月後再查。",
+linkH:"官方資訊與幫助",l1:"澳洲政府 · 國家肺癌篩查計劃",l2:"篩查流程說明（官方）",l3:"篩查熱線 1800 654 301（按 2）",l3s:"週一至週五 8:00–16:30，免費",l4:"戒煙熱線 Quitline 13 7848",l5:"免費傳譯 TIS 131 450",l5s:"可請傳譯員幫您打以上電話",l6:"澳中抗癌協會官網",
+disc:"本頁只作健康科普，不能代替醫生的意見，也不是正式的篩查資格評估。自測按澳洲政府公佈的條件計算，不由 AI 判斷。資料來源：health.gov.au（2026 年 12 月核對）。",foot:"澳中抗癌協會 Chinese Anti-Cancer Association Australia Inc.",tech:"網頁技術支援："},
+en:{name:"English",draft:"DRAFT pilot · awaiting medical review by CACA · please do not share yet",org:"CACA · Health education",h1:"Lung cancer screening: 1-minute check",lead:"The Australian Government offers free low-dose CT lung scans to people at higher risk. Finding cancer early gives a better chance of cure.",
+whoH:"Who can get free screening?",c1:"Aged 50 to 70",c2:"No signs or symptoms of lung cancer",c3:"Currently smoke, or quit within the past 10 years",c4:"At least 30 pack-years of smoking",whoNote:"People already in the program can keep screening after 10 years quit. You don't have to quit to take part.",
+chkH:"Eligibility self-check",chkIntro:"Based on the published government criteria. For guidance only; your doctor confirms. Nothing you enter is saved.",q1:"1. Your age",age:"Age (years)",q2:"2. Do you have any of these symptoms?",symHint:"e.g. a cough lasting 3+ weeks or getting worse, coughing up blood, chest pain, shortness of breath, hoarse voice, unexplained weight loss.",yes:"Yes",no:"No",
+q3:"3. Smoking",sNow:"I smoke now",sQ10:"Quit less than 10 years ago",sQold:"Quit 10+ years ago",sNever:"Never smoked",q4:"4. How much",cpd:"Cigarettes per day (average)",yrs:"Years smoked in total",pyHint:"Pack-years = packs per day × years smoked (1 pack = 20). Count only the years you actually smoked.",go:"See my result",
+rSym:"<b>Please see your GP soon</b>People with symptoms should not wait for screening. See a doctor now.",
+rOk:"<b>You are likely eligible for free screening</b>You have about {py} pack-years. Book a GP and ask about the National Lung Cancer Screening Program.",
+rAge:"<b>Your age is outside 50–70</b>If you are under 50, check again when you turn 50. If you are worried, see a doctor.",
+rNever:"<b>The program is for people with a smoking history</b>People who have never smoked are not covered. If you have symptoms or concerns, see a doctor.",
+rOld:"<b>Quit 10+ years ago: usually can't join as a new participant</b>If you are already in the program, you can keep screening. Ask your doctor if unsure.",
+rPy:"<b>About {py} pack-years, under 30</b>You may not be eligible now. Your doctor can estimate this more carefully. It's never too late to quit: Quitline 13 7848.",
+rMiss:"Please answer all questions above.",
+howH:"How screening works",h1s:"See your GP to check eligibility and get a scan request.",h2s:"Have a low-dose CT scan: about 10–15 minutes, no needles, lie down with arms above your head. The scan is free (Medicare).",h3s:"Your doctor gets the results; the National Cancer Screening Register contacts you by email or letter about next steps.",h4s:"Usually every 2 years, until age 71. Some people need a follow-up scan at 3, 6 or 12 months.",
+linkH:"Official information and help",l1:"Australian Government · National Lung Cancer Screening Program",l2:"How the program works (official)",l3:"Screening helpline 1800 654 301 (option 2)",l3s:"Mon–Fri 8:00am–4:30pm AEST, free",l4:"Quitline 13 7848",l5:"Free interpreter TIS 131 450",l5s:"An interpreter can help you call the numbers above",l6:"CACA website",
+disc:"This page is health education only. It does not replace your doctor's advice or a formal eligibility assessment. The self-check follows published government criteria; it is not decided by AI. Source: health.gov.au (checked December 2026).",foot:"Chinese Anti-Cancer Association Australia Inc. (CACA)",tech:"Web support:"}
+};
+var L=(new URLSearchParams(location.search).get('lang'))||'zh';if(!T[L])L='zh';
+var lb=document.getElementById('langs');
+Object.keys(T).forEach(function(k){var b=document.createElement('button');b.textContent=T[k].name;b.onclick=function(){L=k;draw();history.replaceState(null,'','?lang='+k)};b.dataset.k=k;lb.appendChild(b)});
+function draw(){var t=T[L];document.documentElement.lang={zh:'zh-Hans',tw:'zh-Hant',en:'en'}[L];
+document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.dataset.t]});
+lb.querySelectorAll('button').forEach(function(b){b.className=b.dataset.k==L?'on':''});
+document.title=t.h1+' | CACA';if(res.style.display=='block')check();}
+var res=document.getElementById('res');
+function val(n){var e=document.querySelector('input[name='+n+']:checked');return e?e.value:null}
+function toggle(){var s=val('sm');document.getElementById('pyq').style.display=(s=='never'||s=='qold')?'none':''}
+document.querySelectorAll('input[name=sm]').forEach(function(e){e.onchange=toggle});
+function check(){var t=T[L],age=parseFloat(document.getElementById('age').value),sym=val('sym'),sm=val('sm'),
+cpd=parseFloat(document.getElementById('cpd').value),yrs=parseFloat(document.getElementById('yrs').value),k,py=0;
+var needPy=(sm=='now'||sm=='q10');
+if(isNaN(age)||!sym||!sm||(needPy&&(isNaN(cpd)||isNaN(yrs)))){k='rMiss';res.className='maybe'}
+else if(sym=='y'){k='rSym';res.className='alert'}
+else if(age<50||age>70){k='rAge';res.className='no'}
+else if(sm=='never'){k='rNever';res.className='no'}
+else if(sm=='qold'){k='rOld';res.className='maybe'}
+else{py=Math.round(cpd/20*yrs*10)/10;if(py>=30){k='rOk';res.className='ok'}else{k='rPy';res.className='maybe'}}
+res.innerHTML=t[k].replace('{py}',py);res.style.display='block'}
+document.getElementById('go').onclick=check;
+draw();toggle();
+</script>
+</body>
+</html>
