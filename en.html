@@ -116,6 +116,7 @@ dt{color:var(--muted)}dd{margin:0}
 .rich .posters{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
 .rich .posters img{width:100%;height:auto;border-radius:6px}
 .rich .photos img{width:100%;height:150px;object-fit:cover;border-radius:6px}
+.rich .rphoto{width:100%;height:auto;border-radius:6px}
 .rich .rtag{align-self:flex-start;background:var(--gc,var(--jac));color:#fff;font-size:12.5px;padding:2px 12px;border-radius:4px;letter-spacing:.05em}
 .rich h4{font-family:var(--display);font-size:22px;margin:0}
 .rich .rsub{color:var(--muted);font-size:13.5px;margin-top:-8px}
@@ -491,7 +492,7 @@ const RICH={
    btns:[["qr","Book on WeChat",""],["map","Directions","Epping NSW 2121"]],
    qr:"assets/herbmax-qr2.jpg",qrt:"Scan or long-press<br>to add on WeChat<br>Epping, Sydney",
    contact:"<a href=\"partners/herbmax-en.html\" style=\"color:inherit;text-decoration:underline\">Details ›</a>"},
-  {logo:"assets/meetyoga-logo.jpg",tag:"Tried by Grace · Yoga",n:"Meet Yoga",lab:"Referral reward",tried:1,why:"Small classes; the teacher corrects each person. In Grace’s first class she spotted Grace’s stiff neck and shoulders.",rel:"Referral reward: Grace Lei Zhang receives a free class for each friend who signs up.",perk:"Mention <b>GraceRock</b> to get <b>1 extra class</b>. Come with Grace for a free trial (up to 2 friends each time). Validity TBC.",sub:"Grace He (何老师) · Small groups · Baulkham Hills",
+  {logo:"assets/meetyoga-logo.jpg",photo:"assets/meetyoga-photo.jpg",tag:"Tried by Grace · Yoga",n:"Meet Yoga",lab:"Referral reward",tried:1,why:"Small classes; the teacher corrects each person. In Grace’s first class she spotted Grace’s stiff neck and shoulders.",rel:"Referral reward: Grace Lei Zhang receives a free class for each friend who signs up.",perk:"Mention <b>GraceRock</b> to get <b>1 extra class</b>. Come with Grace for a free trial (up to 2 friends each time). Validity TBC.",sub:"Grace He (何老师) · Small groups · Baulkham Hills",
    say:"Small classes: Grace He checks each person’s poses and corrects them one by one. In my first class she noticed how stiff my neck and shoulders were. I came away more confident about keeping up yoga. — Grace Lei Zhang",
    offer:"Use promo code <b>GraceRock</b> when you sign up and get <b>1 extra class</b>",
    btns:[["qr","Book on WeChat",""],["copy","Copy WeChat ID","MeetYoga6"],["map","Directions","Baulkham Hills NSW 2153"]],
@@ -536,6 +537,7 @@ const RICH={
 function richCard(c,sec){const el=document.createElement('article');el.className='rich';
  let h='';
  if(c.logo)h+=`<img class="rlogo" src="${c.logo}" alt="${c.n} logo">`;
+ if(c.photo)h+=`<img class="rphoto" src="${c.photo}" alt="${c.n}" loading="lazy">`;
  if(c.posters)h+=`<div class="posters">${c.posters.map(p=>`<img src="${p}" alt="Herbmax promotional image" loading="lazy">`).join('')}</div>`;
  if(c.photos)h+=`<div class="photos">${c.photos.map(p=>`<img src="${p}" alt="" loading="lazy">`).join('')}</div>`;
  h+=`<span class="rtag${c.gy?' gy':''}">${c.lab||c.tag}</span>`+(c.tried?`<span class="tried">Tried by Grace</span>`:'')+`<h4>${c.n}</h4><div class="rsub">${c.sub}</div>`;

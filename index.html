@@ -114,6 +114,7 @@ dt{color:var(--muted)}dd{margin:0}
 .rich .posters{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
 .rich .posters img{width:100%;height:auto;border-radius:6px}
 .rich .photos img{width:100%;height:150px;object-fit:cover;border-radius:6px}
+.rich .rphoto{width:100%;height:auto;border-radius:6px}
 .rich .rtag{align-self:flex-start;background:var(--gc,var(--jac));color:#fff;font-size:12.5px;padding:2px 12px;border-radius:4px;letter-spacing:.05em}
 .rich h4{font-family:var(--display);font-size:22px;margin:0}
 .rich .rsub{color:var(--muted);font-size:13.5px;margin-top:-8px}
@@ -492,7 +493,7 @@ const RICH={
    btns:[["qr","微信预约",""],["map","地址导航","Epping NSW 2121"]],
    qr:"assets/herbmax-qr2.jpg",qrt:"长按或扫码<br>加微信预约<br>悉尼 Epping",
    contact:"<a href=\"partners/herbmax.html\" style=\"color:inherit;text-decoration:underline\">查看详情 ›</a>"},
-  {logo:"assets/meetyoga-logo.jpg",tag:"Grace 亲测 · 瑜伽",n:"Meet Yoga 瑜伽",lab:"推荐回报",tried:1,why:"小班教学，何老师逐一纠正动作，第一次上课就发现 Grace 肩颈僵硬。",rel:"推荐回报：每推荐一位朋友购课，Grace Lei Zhang 获赠一节课。",perk:"报 <b>GraceRock</b>，买课加送 <b>1 节</b>。跟 Grace 一起去可免费试课（每次最多 2 位）。有效期待确认。",sub:"何老师 · 小班教学 · Baulkham Hills",
+  {logo:"assets/meetyoga-logo.jpg",photo:"assets/meetyoga-photo.jpg",tag:"Grace 亲测 · 瑜伽",n:"Meet Yoga 瑜伽",lab:"推荐回报",tried:1,why:"小班教学，何老师逐一纠正动作，第一次上课就发现 Grace 肩颈僵硬。",rel:"推荐回报：每推荐一位朋友购课，Grace Lei Zhang 获赠一节课。",perk:"报 <b>GraceRock</b>，买课加送 <b>1 节</b>。跟 Grace 一起去可免费试课（每次最多 2 位）。有效期待确认。",sub:"何老师 · 小班教学 · Baulkham Hills",
    say:"小班上课，何老师会逐一看每个人的动作、纠正姿势。第一次上课她就发现我肩颈很僵硬，这堂课让我对坚持练瑜伽更有信心。—— Grace Lei Zhang",
    offer:"使用专属优惠码 <b>GraceRock</b>，买课加送 <b>1 节</b>",
    btns:[["qr","微信预约",""],["copy","复制微信号","MeetYoga6"],["map","地址导航","Baulkham Hills NSW 2153"]],
@@ -537,6 +538,7 @@ const RICH={
 function richCard(c,sec){const el=document.createElement('article');el.className='rich';
  let h='';
  if(c.logo)h+=`<img class="rlogo" src="${c.logo}" alt="${c.n} logo">`;
+ if(c.photo)h+=`<img class="rphoto" src="${c.photo}" alt="${c.n}" loading="lazy">`;
  if(c.posters)h+=`<div class="posters">${c.posters.map(p=>`<img src="${p}" alt="百草养生馆宣传图" loading="lazy">`).join('')}</div>`;
  if(c.photos)h+=`<div class="photos">${c.photos.map(p=>`<img src="${p}" alt="" loading="lazy">`).join('')}</div>`;
  h+=`<span class="rtag${c.gy?' gy':''}">${c.lab||c.tag}</span>`+(c.tried?`<span class="tried">Grace 亲自体验</span>`:'')+`<h4>${c.n}</h4><div class="rsub">${c.sub}</div>`;
